@@ -58,6 +58,8 @@ BEGIN
     CONCAT('ga_sessions_', v_shard) AS source_shard,
     CURRENT_TIMESTAMP() AS load_ts,
     -- helper columns, not loaded into silver
+    CAST(ROUND(SAFE_DIVIDE(h.transaction.transactionTax, 1000000), 2) AS NUMERIC) AS transaction_tax_usd,
+    CAST(ROUND(SAFE_DIVIDE(h.transaction.transactionShipping, 1000000), 2) AS NUMERIC) AS transaction_shipping_usd,
     s.date AS raw_date,
     CASE
       WHEN s.fullVisitorId IS NULL OR s.visitId IS NULL THEN 'NULL_SESSION_KEY'

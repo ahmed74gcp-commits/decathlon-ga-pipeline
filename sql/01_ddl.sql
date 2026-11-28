@@ -35,7 +35,9 @@ CREATE TABLE IF NOT EXISTS `project-d3292b1a-64bf-4af0-8b3.silver_ga.events` (
   products ARRAY<STRUCT<product_sku STRING, product_name STRING, product_category STRING,
                         price_usd NUMERIC, quantity INT64>>,
   source_shard STRING,
-  load_ts TIMESTAMP
+  load_ts TIMESTAMP,
+  transaction_tax_usd NUMERIC,
+  transaction_shipping_usd NUMERIC
 )
 PARTITION BY event_date
 CLUSTER BY event_type, country, device_category
