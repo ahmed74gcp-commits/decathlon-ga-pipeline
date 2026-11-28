@@ -1,0 +1,4 @@
+ALTER TABLE `project-d3292b1a-64bf-4af0-8b3.silver_ga.events`
+  ALTER COLUMN transaction_revenue_usd SET OPTIONS (description = 'Hit-level revenue in USD as recorded by GA: basket product value plus a per-transaction add-on. Excludes tax and shipping. A transaction ID can repeat on several revenue hits in one session; see sql/04_revenue_investigation.sql.'),
+  ALTER COLUMN transaction_tax_usd SET OPTIONS (description = 'Hit-level tax in USD; NULL when not provided. Not part of transaction_revenue_usd.'),
+  ALTER COLUMN transaction_shipping_usd SET OPTIONS (description = 'Hit-level shipping in USD; NULL when not provided. Not part of transaction_revenue_usd.');
