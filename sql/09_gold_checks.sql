@@ -1,0 +1,1 @@
+SELECT * FROM `project-d3292b1a-64bf-4af0-8b3.gold_ga.daily_kpis` WHERE event_date = '2017-04-01';
