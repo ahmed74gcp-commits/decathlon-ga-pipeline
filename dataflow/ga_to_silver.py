@@ -28,9 +28,10 @@ def clean_dim(x):
 
 
 def usd(micros):
+    """Mirror BigQuery ROUND(SAFE_DIVIDE(micros, 1e6), 2): round the binary double half away from zero."""
     if micros is None:
         return None
-    return str((Decimal(micros) / Decimal(1000000)).quantize(CENT, rounding=ROUND_HALF_UP))
+    return str(Decimal(micros / 1000000).quantize(CENT, rounding=ROUND_HALF_UP))
 
 
 def parse_date(d):
